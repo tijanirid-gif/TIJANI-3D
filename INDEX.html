@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TIJANI 3D</title>
+
+<style>
+  body{margin:0;font-family:Arial;background:#0f0f10;color:#fff}
+  header{
+    position:sticky;top:0;z-index:50;
+    background:#111;padding:15px;display:flex;justify-content:space-between;align-items:center;
+    border-bottom:1px solid #333
+  }
+  .logo{font-size:22px;font-weight:bold;color:#c5a059}
+  header a{color:#fff;text-decoration:none;margin-left:15px}
+  .container{width:90%;margin:auto;padding-bottom:40px}
+
+  .hero{display:flex;align-items:center;justify-content:space-between;margin-top:40px;gap:30px;flex-wrap:wrap}
+  .hero img{width:450px;max-width:100%;border-radius:12px}
+  .button{
+    background:#c5a059;padding:10px 18px;border:none;border-radius:10px;
+    cursor:pointer;color:#000;font-weight:bold
+  }
+
+  .section{margin-top:70px;text-align:center}
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;margin-top:30px
+  }
+  .card{
+    background:#1a1a1a;border-radius:12px;overflow:hidden;cursor:pointer;
+    transition:.25s; border:1px solid rgba(255,255,255,.08)
+  }
+  .card:hover{transform:scale(1.03);border-color:rgba(197,160,89,.55)}
+  .card img{width:100%;height:180px;object-fit:cover;display:block}
+  .card h3{padding:12px;margin:0;font-size:15px}
+  .card p{margin:0;padding:0 12px 12px;color:#aaa;font-size:13px;line-height:1.4}
+
+  /* PAGE SERVICE/PROJET */
+  .detailPage{
+    display:none;
+    margin-top:30px;
+    background:#151515;
+    border-radius:14px;
+    padding:18px;
+    border:1px solid rgba(255,255,255,.10)
+  }
+  .detailTop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .back{
+    cursor:pointer;color:#c5a059;font-weight:bold;text-decoration:none;
+    border:1px solid rgba(197,160,89,.35); padding:8px 10px;border-radius:10px;
+    background:rgba(197,160,89,.08)
+  }
+  .detailGrid{
+    display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:14px;align-items:start
+  }
+  @media (max-width:900px){ .detailGrid{grid-template-columns:1fr} }
+  .bigImg{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.10)}
+  .box{
+    background:#1a1a1a;border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;padding:14px
+  }
+  .box h2{margin:0 0 8px}
+  .muted{color:#aaa;font-size:13px;line-height:1.6}
+  input,textarea{
+    width:100%;padding:10px;border-radius:10px;border:none;margin-top:10px;background:#0f0f10;color:#fff
+  }
+  textarea{min-height:120px;resize:vertical}
+
+  footer{margin-top:60px;text-align:center;padding:20px;color:#888;border-top:1px solid #333}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">TIJANI 3D</div>
+  <div>
+    <a href="#" onclick="goHome()">Accueil</a>
+    <a href="#services" onclick="goHome()">Services</a>
+    <a href="#portfolio" onclick="goHome()">Portfolio</a>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- HOME -->
+  <div id="home">
+    <div class="hero">
+      <div>
+        <h1>Architecture & Rendu 3D Professionnel</h1>
+        <p>Plans 2D • Modélisation 3D • Rendu photoréaliste</p>
+        <button class="button" onclick="scrollToSection('services')">Voir les services</button>
+      </div>
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="">
+    </div>
+
+    <!-- SERVICES -->
+    <div class="section" id="services">
+      <h2>Nos Services</h2>
+      <div class="grid" id="servicesGrid"></div>
+    </div>
+
+    <!-- PORTFOLIO -->
+    <div class="section" id="portfolio">
+      <h2>Portfolio</h2>
+      <div class="grid" id="portfolioGrid"></div>
+    </div>
+  </div>
+
+  <!-- DETAIL PAGE (يتبدل المحتوى بJS) -->
+  <div id="detailPage" class="detailPage">
+    <div class="detailTop">
+      <a class="back" href="#" onclick="goHome()">← Retour</a>
+      <div style="color:#aaa;font-size:13px">Page commande automatique لكل صورة</div>
+    </div>
+
+    <div class="detailGrid">
+      <div>
+        <img id="detailImg" class="bigImg" src="" alt="">
+      </div>
+
+      <div class="box">
+        <h2 id="detailTitle">—</h2>
+        <div class="muted" id="detailDesc">—</div>
+
+        <hr style="border:0;border-top:1px solid rgba(255,255,255,.08);margin:14px 0">
+
+        <b>Commande rapide</b>
+        <input id="cName" placeholder="Votre nom">
+        <input id="cCity" placeholder="Ville">
+        <textarea id="cMsg" placeholder="Décris ton projet (dimensions, style, délai...)"></textarea>
+
+        <button class="button" style="width:100%;margin-top:12px" onclick="sendWhatsApp()">
+          Commander sur WhatsApp
+        </button>
+
+        <div class="muted" style="margin-top:10px">
+          WhatsApp: <b>0660198621</b>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 TIJANI 3D</footer>
+</div>
+
+<script>
+  const WA_NUMBER = "212660198621"; // +212 و حذف 0
+
+  // ✅ كل صورة عندها page ديالها (service أو projet)
+  const SERVICES = [
+    {
+      id:"s1",
+      title:"Plans 2D",
+      desc:"Plans précis (PDF) مع القياسات والتنظيم. مناسب للڤيلا، الشقق، المحلات…",
+      img:"https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/hHOpgq7ZRlLfHnR07wljfLnyJGM9cOAWu9YMfP3L_lg.jpg"
+    },
+    {
+      id:"s2",
+      title:"Modélisation 3D",
+      desc:"3D Modeling احترافي (SketchUp / Blender) باش تشوف المشروع قبل التنفيذ.",
+      img:"https://cdn.youcan.shop/stores/69d4bc82617ef0d5f546da45baad5725/products/X3mpCAyftPwuopT7SRanO7iwaVSF7HScPaZAK2J3_lg.jpg"
+    },
+    {
+      id:"s3",
+      title:"Rendu photoréaliste",
+      desc:"Rendu واقعي بإضاءة ومواد احترافية باش تبان النتيجة بحال الحقيقة.",
+      img:"https://images.unsplash.com/photo-1600607688969-a5bfcd646154"
+    }
+  ];
+
+  const PORTFOLIO = [
+    {
+      id:"p1",
+      title:"Villa Moderne",
+      desc:"مشروع ڤيلا حديثة: واجهة + إضاءة + محيط خارجي.",
+      img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
+    },
+    {
+      id:"p2",
+      title:"Design Intérieur",
+      desc:"صالون عصري: خامات، إضاءة، وتنسيق أثاث.",
+      img:"https://images.unsplash.com/photo-1600210492493-0946911123ea"
+    },
+    {
+      id:"p3",
+      title:"Plan Appartement",
+      desc:"Plan شقة 2D منظم مع توزيع الغرف والمساحات.",
+      img:"https://images.unsplash.com/photo-1503387762-592deb58ef4e"
+    }
+  ];
+
+  let currentItem = null;
+
+  function makeCard(item){
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `
+      <img src="${item.img}" alt="">
+      <h3>${item.title}</h3>
+      <p>${item.desc}</p>
+    `;
+    div.onclick = () => openDetail(item);
+    return div;
+  }
+
+  function render(){
+    const sGrid = document.getElementById("servicesGrid");
+    const pGrid = document.getElementById("portfolioGrid");
+    sGrid.innerHTML = ""; pGrid.innerHTML = "";
+    SERVICES.forEach(x => sGrid.appendChild(makeCard(x)));
+    PORTFOLIO.forEach(x => pGrid.appendChild(makeCard(x)));
+  }
+
+  function openDetail(item){
+    currentItem = item;
+    document.getElementById("home").style.display = "none";
+    document.getElementById("detailPage").style.display = "block";
+
+    document.getElementById("detailImg").src = item.img;
+    document.getElementById("detailTitle").textContent = item.title;
+    document.getElementById("detailDesc").textContent = item.desc;
+
+    // زرّع رسالة افتراضية فالتكست
+    document.getElementById("cMsg").value =
+      `Je veux commander: ${item.title}\n` +
+    
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function goHome(){
+    document.getElementById("detailPage").style.display = "none";
+    document.getElementById("home").style.display = "block";
+    currentItem = null;
+  }
+
+  function sendWhatsApp(){
+    if(!currentItem) return;
+
+    const name = document.getElementById("cName").value.trim();
+    const city = document.getElementById("cCity").value.trim();
+    const msg  = document.getElementById("cMsg").value.trim();
+
+    const text =
+      `Bonjour Tijani,%0A%0A` +
+      `Je veux commander: ${encodeURIComponent(currentItem.title)}%0A` +
+      `Nom: ${encodeURIComponent(name || "-")}%0A` +
+      `Ville: ${encodeURIComponent(city || "-")}%0A%0A` +
+      `${encodeURIComponent(msg || "")}`;
+
+    window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, "_blank");
+  }
+
+  function scrollToSection(id){
+    goHome();
+    setTimeout(()=> document.getElementById(id).scrollIntoView({behavior:"smooth"}), 80);
+  }
+
+  render();
+</script>
+
+</body>
+</html>
